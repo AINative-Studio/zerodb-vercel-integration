@@ -63,7 +63,9 @@ export async function exchangeVercelCode(
     throw new Error(`Vercel OAuth error: ${text}`);
   }
 
-  return res.json();
+  // res.json() is typed `unknown` under TS 5 / @types/node 20, so the
+  // declared return type needs an explicit assertion. Refs #2
+  return res.json() as Promise<VercelOAuthToken>;
 }
 
 /**
@@ -93,7 +95,9 @@ export async function provisionZeroDBProject(
     throw new Error(`ZeroDB provisioning error: ${text}`);
   }
 
-  const data = await res.json();
+  // Shape of the provisioning response, named locally because the API
+  // returns snake_case while ZeroDBProject is camelCase. Refs #2
+  const data = (await res.json()) as { project_id: string; api_key: string };
   return {
     projectId: data.project_id,
     apiKey: data.api_key,
@@ -151,6 +155,6 @@ export async function listVercelProjects(
     throw new Error(`Failed to list Vercel projects: ${res.statusText}`);
   }
 
-  const data = await res.json();
+  const data = (await res.json()) as { projects?: VercelProject[] };
   return data.projects ?? [];
 }
