@@ -44,10 +44,15 @@ Once the integration is installed, your environment variables are set automatica
 // lib/zerodb.ts
 const ZERODB_URL = process.env.ZERODB_URL!;
 const ZERODB_API_KEY = process.env.ZERODB_API_KEY!;
+const ZERODB_PROJECT_ID = process.env.ZERODB_PROJECT_ID!;
 
 // Semantic search
+// Vector routes are project-scoped. The flat /api/v1/public/vectors/search
+// path does not exist (404 against a 404 control), so the project id is
+// required — it is injected alongside the other two vars by the integration.
 export async function search(queryEmbedding: number[], topK = 5) {
-  const res = await fetch(`${ZERODB_URL}/api/v1/public/vectors/search`, {
+  const url = `${ZERODB_URL}/api/v1/public/zerodb/${ZERODB_PROJECT_ID}/database/vectors/search`;
+  const res = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

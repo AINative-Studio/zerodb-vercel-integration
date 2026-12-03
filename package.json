@@ -1,7 +1,7 @@
 {
   "name": "zerodb-vercel-integration",
   "version": "1.0.0",
-  "description": "One-click Vercel integration for ZeroDB — add vector search to any Vercel project in seconds",
+  "description": "One-click Vercel integration for ZeroDB \u2014 add vector search to any Vercel project in seconds",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -16,13 +16,21 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
+    "@types/jest": "^29.0.0",
     "@types/node": "^20.0.0",
     "@types/react": "^18.0.0",
-    "typescript": "^5.0.0",
     "jest": "^29.0.0",
-    "@types/jest": "^29.0.0"
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
   },
-  "keywords": ["vercel", "zerodb", "vector", "integration", "ai", "embeddings"],
+  "keywords": [
+    "vercel",
+    "zerodb",
+    "vector",
+    "integration",
+    "ai",
+    "embeddings"
+  ],
   "author": "AINative Studio <support@ainative.studio>",
   "license": "MIT",
   "homepage": "https://github.com/AINative-Studio/zerodb-vercel-integration",
